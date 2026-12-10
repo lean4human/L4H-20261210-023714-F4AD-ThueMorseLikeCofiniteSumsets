@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-023714-F4AD-ThueMorseLikeCofiniteSumsets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $k\\ge 2$, use the alphabet $\\{0,\\ldots,k-1,0',\\ldots,(k-1)'\\}$. Let $\\xi_k$ map $0$ to $01$ and $0'$ to $0'1'$. For $1\\le j<k-1$, it maps $j$ to $j+1$ and $j'$ to $(j+1)'$. It maps $k-1$ to $0'$ and $(k-1)'$ to $0$. Let $\\pi_k$ send $0$ and the primed nonzero letters to $0$, and the other letters to $1$.\n\nLet $x_k=\\pi_k(\\xi_k^\\omega(0))$ with indices starting at zero. For $c\\in\\{0,1\\}$, let $J_c=\\{i\\in\\mathbb N:x_k(i)=c\\}$. For every $k\\ge 2$, are both $J_0+J_0$ and $J_1+J_1$ cofinite in $\\mathbb N$? Equivalently, does each $k\\ge 2$ admit an $N\\in\\mathbb N$ such that for every $n\\ge N$ and each $c\\in\\{0,1\\}$, there are $a,b\\in\\mathbb N$ with $a+b=n$ and $x_k(a)=x_k(b)=c$?",
+          "title": "Cofinite same-colour sumsets of Thue–Morse-like sequences",
+          "value": "This asks whether the additive coverage known for the Allouche–Johnson sequence extends to both position classes at every delay $k\\ge 2$."
+        },
+        "zh": {
+          "statement": "对每个自然数 $k\\ge 2$，取字母表 $\\{0,\\ldots,k-1,0',\\ldots,(k-1)'\\}$。令 $\\xi_k$ 把 $0$ 映到 $01$，把 $0'$ 映到 $0'1'$。当 $1\\le j<k-1$ 时，把 $j$ 映到 $j+1$，把 $j'$ 映到 $(j+1)'$。把 $k-1$ 映到 $0'$，把 $(k-1)'$ 映到 $0$。令 $\\pi_k$ 把 $0$ 和带撇的非零字母映到 $0$，把其余字母映到 $1$。\n\n令 $x_k=\\pi_k(\\xi_k^\\omega(0))$，下标从零开始。对 $c\\in\\{0,1\\}$，令 $J_c=\\{i\\in\\mathbb N:x_k(i)=c\\}$。对每个 $k\\ge 2$，$J_0+J_0$ 和 $J_1+J_1$ 在 $\\mathbb N$ 中的补集是否都有限？等价地，是否存在一个可依赖于 $k$ 的 $N\\in\\mathbb N$，使得对每个 $n\\ge N$ 和每个 $c\\in\\{0,1\\}$，都有 $a,b\\in\\mathbb N$ 满足 $a+b=n$ 且 $x_k(a)=x_k(b)=c$？",
+          "title": "类 Thue–Morse 序列的同色和集是否余有限",
+          "value": "本题考察 Allouche–Johnson 序列的和集覆盖性质，是否对每个延迟 $k\\ge 2$ 的两类位置都成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lubomíra Dvořáková",
+          "Savinien Kreczman",
+          "Edita Pelantová"
+        ],
+        "locator": "§7, final bullet, p. 20, beginning “Let us fix k ∈ N”. The underlying word is defined in §1, equations (1.1) and (1.2), p. 2.",
+        "path": "README.md",
+        "prior_credit": "Shallit’s Theorem 43 gives eventual coverage for each colour at $k=3$. Dvořáková, Kreczman and Pelantová report experiments for the family in §7. At the cited fixed revision, TrureTuring proves that the length $|\\xi_k^{3k}(0)|$ is a common threshold for both colours for every $k\\ge 2$, with strictly positive summands.",
+        "revision": "fd29bc0d619449c751344218afa2b1e415a0277e",
+        "sha256": "2b8ff412eb139941017054061d8df7df72bbb73449f6b6788976d50e88f4270c"
+      },
+      "state": "preparing",
+      "target_digest": "3a29b649adf7e67e200a5468eecfb003ef2d114697cded1b0463935026851aab"
+    }
+  }
 }
