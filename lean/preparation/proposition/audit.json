@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k=2 the alphabet is 0, 1, 0′, 1′. The paper describes x₁ separately and the manuscript and target both start at k=2.",
+      "clause": "alphabet-and-delay",
+      "conclusion": "The encoded alphabet has exactly the two copies listed in the manuscript, and the seed is the unprimed zero used in the projected fixed point.",
+      "definitions": "Fin k enumerates the underlying values from 0 to k−1 and the Boolean tag duplicates the alphabet, with true marking the primed copy.",
+      "dependencies": "Fin, Bool and elementary natural-number arithmetic suffice for the alphabet and seed. The target imports Mathlib.",
+      "hypotheses": "The term hk witnesses the lower bound on k and ensures the seed value lies in Fin k. The same bound permits the letter 1 in the substitution.",
+      "nonvacuity": "Every k≥2 admits the seed (0,false) and all 2k letters. Proof arguments for Fin membership impose no additional restriction on k.",
+      "quantifiers": "The delay ranges over every natural k with 2 ≤ k. The seed and the word constructions are interpreted separately at each such k.",
+      "scope_and_credit": "The alphabet and the prolongable seed come from Dvořáková, Kreczman and Pelantová, arXiv:2506.04407v1, §1, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=2 the interior range 1≤j<k−1 is empty. The two zero rules and the two endpoint rules still give a total substitution.",
+      "clause": "letter-substitution",
+      "conclusion": "The output words reproduce 01 and 0′1′, the two interior successor rules, and the two tag-switching endpoint rules in equation (1.1).",
+      "definitions": "The zero branch emits the input zero followed by value one with the same tag. The interior branch increments the value and retains the tag. The last branch resets the value and flips the tag.",
+      "dependencies": "The definition depends only on the encoded letter, its Fin bound, and hk. The word morphism extends the rules by flatMap.",
+      "hypotheses": "The zero case is tested before the successor bound. On a nonzero value in Fin k, failure of value plus one less than k means the value equals k−1.",
+      "nonvacuity": "Every branch returns a nonempty word. The two-letter image of the seed starts with the seed, enabling the fixed-point construction.",
+      "quantifiers": "The substitution is a total function of one letter for each fixed eligible k. Each case applies uniformly to both choices of the priming tag.",
+      "scope_and_credit": "Equation (1.1) in §1, p. 2, supplies the letter rules. No assumptions about factor complexity or critical exponents enter this construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The letters 0 and 1 both exist at k=2 and project to different bits. The different handling of the primed zero is preserved.",
+      "clause": "binary-projection",
+      "conclusion": "Unprimed zero and primed nonzero letters produce 0. Primed zero and unprimed nonzero letters produce 1.",
+      "definitions": "With false representing 0, the zero branch reads the priming tag unchanged and the nonzero branch complements it, as equation (1.2) requires.",
+      "dependencies": "The projection uses the Fin value, the Boolean tag and Boolean negation. It introduces no assumption about numeric representations of indices.",
+      "hypotheses": "The projection uses only whether the underlying value is zero and whether it is primed. Every input letter supplies both pieces of information.",
+      "nonvacuity": "Both Boolean outputs occur at the first two positions of the projected fixed point because the initial image is 01.",
+      "quantifiers": "The projection is defined for every letter of the alphabet at the chosen k. The target later ranges over both output Boolean values.",
+      "scope_and_credit": "The bit assignments reproduce §1, p. 2, equation (1.2), which the authors apply to the fixed point of equation (1.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i=0 the singleton suffices. At i=1 the seed image is 01, and its second position projects to 1.",
+      "clause": "projected-fixed-point",
+      "conclusion": "The i-th iterate has length at least i+1, so the optional lookup is some of the projected letter at the same zero-based index in the infinite limit.",
+      "definitions": "The word map concatenates substituted letters. The iterate starts with a singleton, and colourAt projects the list entry at index i.",
+      "dependencies": "The word construction uses the seed, substitution, list concatenation and lookup, and the binary projection. It specifies the fixed point directly.",
+      "hypotheses": "The seed image begins with the seed and all letter images are nonempty. Iterates on the seed form nested prefixes, each of length at least one more than its predecessor.",
+      "nonvacuity": "Nested prefixes and the length bound give an entry for each i. The option-valued representation therefore provides a genuine bit at every natural index.",
+      "quantifiers": "The word is determined by k and the unprimed zero. At every natural index i the target obtains the letter from the i-th iterate.",
+      "scope_and_credit": "The infinite word is defined in §1, p. 2, and the zero-based convention appears in §2, p. 3 and the §7 bullet on p. 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero lies in the zero class. Equal indices give a valid pair whenever their color and the required sum agree.",
+      "clause": "position-classes",
+      "conclusion": "Both witness conditions use the same c, so the two summands come from J_c and certify membership in the self-sumset.",
+      "definitions": "The set J_c is represented by the membership predicate colourAt hk i = some c, using false for 0 and true for 1.",
+      "dependencies": "Set membership reduces to the lookup and projection equality. Explicit set objects and additional decidability hypotheses are unnecessary.",
+      "hypotheses": "Membership uses natural, zero-based indices in the fixed sequence at the chosen delay. Neither set needs to be supplied as input to Lean.",
+      "nonvacuity": "Both membership predicates are inhabited already at indices 0 and 1 respectively, and the conclusion additionally requires witnesses for each tail sum.",
+      "quantifiers": "The color variable ranges over false and true. The two separately quantified natural indices are constrained to the same chosen color.",
+      "scope_and_credit": "The two classes come from §7, p. 20, where the authors separately write J₀ and J₁ for the positions of 0 and 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion includes n=N and k=2. It permits zero indices and repeated summands, so the witness domain agrees with the manuscript.",
+      "clause": "cofinite-coverage",
+      "conclusion": "The target proves positive coverage by producing a+b=n and color equalities at both witnesses. Quantifying c over Bool yields both requested self-sumsets.",
+      "definitions": "For a subset of ℕ, cofinite means its complement is finite, equivalently it contains every n on some tail. The maximum of two cutoffs gives a shared cutoff.",
+      "dependencies": "The proposition uses only natural quantification and the projected fixed-point lookup. Finite complement is represented directly by its equivalent tail condition.",
+      "hypotheses": "The only delay bound is k≥2. The implication N ≤ n selects the tail and imposes no primality, parity or distinctness restriction.",
+      "nonvacuity": "For every natural N there are eligible n, including N itself, and both Boolean choices must have genuine natural witnesses at each eligible n.",
+      "quantifiers": "The binder order is every k≥2, one natural N depending on k, every n≥N, both colors, and then two natural witnesses depending on n and c.",
+      "scope_and_credit": "The paper motivates both-color coverage in §7, p. 20. The TrureTuring archive explicitly records the cofinite weakening and its fixed theorem supplies a common threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no distinctness condition on a and b, and zero is an allowed witness in the frozen proposition.",
+      "clause": "index-and-threshold-assumptions",
+      "conclusion": "Both color classes are covered above the shared cutoff, allowing a=b in the existential witnesses.",
+      "definitions": "Lean natural indices include zero, and List lookup is zero-based. Sharing the cutoff means using the same N for the two Boolean branches.",
+      "dependencies": "The lookup is defined from the word iterates. The cutoff is a natural existential witness and the target does not require a formula for it.",
+      "hypotheses": "Only hk and N ≤ n are required for tail coverage. The pair is constrained by the sum and the two color equalities.",
+      "nonvacuity": "The same threshold obligation covers two inhabited color classes and a nonempty infinite tail of sums at every eligible k.",
+      "quantifiers": "The cutoff follows k and precedes both n and c in the binders. The two natural witnesses follow the prescribed color.",
+      "scope_and_credit": "The conventions are explicit in the frozen manuscript. The shared threshold is an equivalent formulation of the two eventual coverage assertions in the archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even if only positive a and b were allowed, n=1 would have no pair. In the frozen zero-based domain, the two available pairs both have mixed colors.",
+      "clause": "paper-scope-and-small-sum",
+      "conclusion": "The small-sum observation explains the cofinite scope. The proof obligation is tail coverage and a working cutoff must lie above one.",
+      "definitions": "For n=1, the natural pairs are (0,1) and (1,0). The lookup reads the seed at position zero and the second letter of 01 at position one.",
+      "dependencies": "The scope distinction follows from the paper’s wording and the seed, substitution and projection definitions, independently of the cited solution.",
+      "hypotheses": "For every k≥2, the alphabet contains 1 and the unprimed letters 0 and 1 have opposite projection values, so the small-sum check uses only the same delay hypothesis.",
+      "nonvacuity": "The obstruction concerns an initial value of n. The frozen implication still requires all n at or beyond the chosen cutoff for both values of c.",
+      "quantifiers": "The paper bullet phrases coverage with every n. The manuscript attributes the eventual question to the archive and Lean quantifies all n after an existential cutoff.",
+      "scope_and_credit": "The problem authors report experiments in §7. The cofinite adaptation belongs to the TrureTuring archive, and Shallit’s Theorem 43 is a k=3 antecedent with color-specific cutoffs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "16cb3c73dafc82ce351e766c856b0e557053e987e248d7449eb3499be5d20cf0",
+  "repository": "lean4human/L4H-20261210-023714-F4AD-ThueMorseLikeCofiniteSumsets",
+  "reviewer_operation": "site-review-SgjSTuYiMKXA_3ZSV4wk1RdAUpfYPoAUpSiumNZAs0I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paired excerpts cover the eligible delays, all letter and projection cases, the projected seed fixed point at zero-based positions, both same-colour classes, the shared cutoff and the two natural witnesses. The scope note accounts for the all-n wording in §7 and the obstruction at one. Taking the maximum of the two individual cutoffs preserves the two eventual claims, and the Lean proposition quantifies both colors below the same cutoff binder.",
+  "source_digest": "2b8ff412eb139941017054061d8df7df72bbb73449f6b6788976d50e88f4270c",
+  "target_id": "proposition"
+}

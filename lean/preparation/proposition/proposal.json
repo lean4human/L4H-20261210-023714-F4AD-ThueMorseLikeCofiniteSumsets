@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $k\\ge 2$, use the alphabet $\\{0,\\ldots,k-1,0',\\ldots,(k-1)'\\}$.",
+      "id": "alphabet-and-delay",
+      "lean_fragment": "abbrev ThueMorseLikeCofinite.Letter (k : ℕ) := Fin k × Bool\n\n/-- The unprimed zero. -/\ndef ThueMorseLikeCofinite.seed {k : ℕ} (hk : 2 ≤ k) : ThueMorseLikeCofinite.Letter k :=\n  (⟨0, by omega⟩, false)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\xi_k$ map $0$ to $01$ and $0'$ to $0'1'$. For $1\\le j<k-1$, it maps $j$ to $j+1$ and $j'$ to $(j+1)'$. It maps $k-1$ to $0'$ and $(k-1)'$ to $0$.",
+      "id": "letter-substitution",
+      "lean_fragment": "def ThueMorseLikeCofinite.substitute {k : ℕ} (hk : 2 ≤ k)\n    (a : ThueMorseLikeCofinite.Letter k) : List (ThueMorseLikeCofinite.Letter k) :=\n  if a.1.val = 0 then [a, (⟨1, by omega⟩, a.2)]\n  else if h : a.1.val + 1 < k then [(⟨a.1.val + 1, h⟩, a.2)]\n  else [(⟨0, by omega⟩, !a.2)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\pi_k$ send $0$ and the primed nonzero letters to $0$, and the other letters to $1$.",
+      "id": "binary-projection",
+      "lean_fragment": "def ThueMorseLikeCofinite.projection {k : ℕ} (a : ThueMorseLikeCofinite.Letter k) : Bool :=\n  if a.1.val = 0 then a.2 else !a.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x_k=\\pi_k(\\xi_k^\\omega(0))$ with indices starting at zero.",
+      "id": "projected-fixed-point",
+      "lean_fragment": "def ThueMorseLikeCofinite.morphism {k : ℕ} (hk : 2 ≤ k)\n    (w : List (ThueMorseLikeCofinite.Letter k)) : List (ThueMorseLikeCofinite.Letter k) :=\n  w.flatMap (ThueMorseLikeCofinite.substitute hk)\n\n/-- The j-th iterate starting from a single letter. -/\ndef ThueMorseLikeCofinite.iterate {k : ℕ} (hk : 2 ≤ k) :\n    ℕ → ThueMorseLikeCofinite.Letter k → List (ThueMorseLikeCofinite.Letter k)\n  | 0, a => [a]\n  | j + 1, a => ThueMorseLikeCofinite.morphism hk (ThueMorseLikeCofinite.iterate hk j a)\n\n/-- Read index i of the fixed point from the i-th iterate of the unprimed zero.\nEach iterate has at least one more letter than the previous one. -/\ndef ThueMorseLikeCofinite.colourAt {k : ℕ} (hk : 2 ≤ k) (i : ℕ) : Option Bool :=\n  ((ThueMorseLikeCofinite.iterate hk i (ThueMorseLikeCofinite.seed hk))[i]?).map\n    ThueMorseLikeCofinite.projection",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $c\\in\\{0,1\\}$, let $J_c=\\{i\\in\\mathbb N:x_k(i)=c\\}$.",
+      "id": "position-classes",
+      "lean_fragment": "∀ c : Bool,\n    ∃ a b : ℕ, a + b = n ∧\n      ThueMorseLikeCofinite.colourAt hk a = some c ∧\n      ThueMorseLikeCofinite.colourAt hk b = some c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $k\\ge 2$, are both $J_0+J_0$ and $J_1+J_1$ cofinite in $\\mathbb N$? Equivalently, does each $k\\ge 2$ admit an $N\\in\\mathbb N$ such that for every $n\\ge N$ and each $c\\in\\{0,1\\}$, there are $a,b\\in\\mathbb N$ with $a+b=n$ and $x_k(a)=x_k(b)=c$?",
+      "id": "cofinite-coverage",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (hk : 2 ≤ k), ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ c : Bool,\n    ∃ a b : ℕ, a + b = n ∧\n      ThueMorseLikeCofinite.colourAt hk a = some c ∧\n      ThueMorseLikeCofinite.colourAt hk b = some c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The delay $k$ is a natural number with $k\\ge 2$. Indices are zero-based and the two summands may coincide. The threshold may depend on $k$ and is shared by the two colours.",
+      "id": "index-and-threshold-assumptions",
+      "lean_fragment": "∀ (k : ℕ) (hk : 2 ≤ k), ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ c : Bool,\n    ∃ a b : ℕ, a + b = n ∧\n      ThueMorseLikeCofinite.colourAt hk a = some c ∧\n      ThueMorseLikeCofinite.colourAt hk b = some c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper says “every n ∈ N”. This entry follows the cofinite formulation in the TrureTuring problem archive. At $n=1$, the only summands are $0$ and $1$ in either order, and these positions have different colours.",
+      "id": "paper-scope-and-small-sum",
+      "lean_fragment": "∀ (k : ℕ) (hk : 2 ≤ k), ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ c : Bool,\n    ∃ a b : ℕ, a + b = n ∧\n      ThueMorseLikeCofinite.colourAt hk a = some c ∧\n      ThueMorseLikeCofinite.colourAt hk b = some c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fd29bc0d619449c751344218afa2b1e415a0277e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents the two self-sumsets by natural witnesses with equal prescribed bits and a common tail cutoff for each delay. The candidate solution transfers the fixed upstream theorem through the matching iterate and colour lookup.",
+      "credit": "Dvořáková, Kreczman and Pelantová give the family and report the experimental question in arXiv:2506.04407v1, §1 and §7. Shallit’s Theorem 43 covers delay three with separate cutoffs. TrureTuring records the cofinite formulation and proves it at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The final bullet of §7 asks about same-colour sums across the family of Thue–Morse-like words. The cofinite formulation asks whether the eventual coverage at delay three extends to the two classes at every delay at least two.",
+      "statement": "For each natural number $k\\ge 2$, use the alphabet $\\{0,\\ldots,k-1,0',\\ldots,(k-1)'\\}$. Let $\\xi_k$ map $0$ to $01$ and $0'$ to $0'1'$. For $1\\le j<k-1$, it maps $j$ to $j+1$ and $j'$ to $(j+1)'$. It maps $k-1$ to $0'$ and $(k-1)'$ to $0$. Let $\\pi_k$ send $0$ and the primed nonzero letters to $0$, and the other letters to $1$.\n\nLet $x_k=\\pi_k(\\xi_k^\\omega(0))$ with indices starting at zero. For $c\\in\\{0,1\\}$, let $J_c=\\{i\\in\\mathbb N:x_k(i)=c\\}$. For every $k\\ge 2$, are both $J_0+J_0$ and $J_1+J_1$ cofinite in $\\mathbb N$? Equivalently, does each $k\\ge 2$ admit an $N\\in\\mathbb N$ such that for every $n\\ge N$ and each $c\\in\\{0,1\\}$, there are $a,b\\in\\mathbb N$ with $a+b=n$ and $x_k(a)=x_k(b)=c$?",
+      "title": "Cofinite same-colour sumsets of Thue–Morse-like sequences"
+    },
+    "zh": {
+      "contribution": "Lean 用两个指定为同一颜色的自然数下标刻画自和集，并为每个延迟要求两色共用阈值。候选解答对齐代换迭代和颜色查找后引用固定上游定理。",
+      "credit": "Dvořáková、Kreczman 与 Pelantová 在 arXiv:2506.04407v1 第 1 节给出序列，在第 7 节报告实验。Shallit 定理 43 给出延迟为三时的分色阈值。TrureTuring 档案明确提出余有限表述，固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 给出完整证明。",
+      "motivation": "原论文第 7 节末条考察类 Thue–Morse 序列的同色和集。余有限版本询问延迟为三时的最终覆盖能否推广到每个至少为二的延迟及其两种颜色。",
+      "statement": "对每个自然数 $k\\ge 2$，取字母表 $\\{0,\\ldots,k-1,0',\\ldots,(k-1)'\\}$。令 $\\xi_k$ 把 $0$ 映到 $01$，把 $0'$ 映到 $0'1'$。当 $1\\le j<k-1$ 时，把 $j$ 映到 $j+1$，把 $j'$ 映到 $(j+1)'$。把 $k-1$ 映到 $0'$，把 $(k-1)'$ 映到 $0$。令 $\\pi_k$ 把 $0$ 和带撇的非零字母映到 $0$，把其余字母映到 $1$。\n\n令 $x_k=\\pi_k(\\xi_k^\\omega(0))$，下标从零开始。对 $c\\in\\{0,1\\}$，令 $J_c=\\{i\\in\\mathbb N:x_k(i)=c\\}$。对每个 $k\\ge 2$，$J_0+J_0$ 和 $J_1+J_1$ 在 $\\mathbb N$ 中的补集是否都有限？等价地，是否存在一个可依赖于 $k$ 的 $N\\in\\mathbb N$，使得对每个 $n\\ge N$ 和每个 $c\\in\\{0,1\\}$，都有 $a,b\\in\\mathbb N$ 满足 $a+b=n$ 且 $x_k(a)=x_k(b)=c$？",
+      "title": "类 Thue–Morse 序列的同色和集是否余有限"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-023714-F4AD-ThueMorseLikeCofiniteSumsets",
+  "review_scope": {
+    "boundary_cases": "At k=2 the interior successor range is empty and the seed and endpoint rules still apply. The tail includes n=N. At n=1 the only natural pairs are mixed-color. The target allows zero and repeated indices.",
+    "correspondence": {
+      "conclusion": "For every eligible delay there is a common cutoff such that for every n from that cutoff and each of the two colors there are natural summands with sum n and the prescribed color at both positions.",
+      "correspondence": "Fin k times Bool encodes the primed alphabet. Seed-prefix nesting and length at least i+1 identify colourAt at index i with the projected fixed point. A shared cutoff is equivalent to both complements being finite by taking the maximum of the two individual cutoffs.",
+      "definitions": "Equations (1.1) and (1.2) give the letter images and binary projection. The Lean word is their iteration from the unprimed zero and takes the projected zero-based letter at the requested position.",
+      "hypotheses": "The natural delay obeys 2 ≤ k. Indices and summands start at zero. Pair equality is allowed, and the cutoff is chosen after the delay and before the color.",
+      "reviewer": "site-review-SgjSTuYiMKXA_3ZSV4wk1RdAUpfYPoAUpSiumNZAs0I",
+      "scope": "The finite-complement proposition formalizes the archive wording based on §7. Shallit’s delay-three result is a special case. The conjectures on factor complexity and critical exponents have independent statements and are resolved in the same paper.",
+      "source_statement": "The final bullet of arXiv:2506.04407v1, §7, p. 20, supplies the two position-class questions. The TrureTuring archive supplies the eventual quantifier used by the frozen README, whose scope note records the obstruction at one."
+    },
+    "dependencies": "The frozen Target uses Mathlib and its own word constructions. Its proposition depends on no imported solution. The proof candidate separately cites TrureTuring at the recorded full revision.",
+    "domains": "The delay, cutoff, sum and both positions are natural numbers. The letters have a value in Fin k and a priming tag. The colors range over the two inhabitants of Bool.",
+    "nonvacuity": "The alphabet and lookup exist for every permitted delay. Each iterate adds at least one letter to the seed prefix and defines the required index. The natural tail is infinite and requires both Boolean colors at each n.",
+    "preparer": "site-publication-fd29bc0d619449c751344218afa2b1e415a0277e",
+    "reviewer": "site-review-SgjSTuYiMKXA_3ZSV4wk1RdAUpfYPoAUpSiumNZAs0I",
+    "source_sha256": "2b8ff412eb139941017054061d8df7df72bbb73449f6b6788976d50e88f4270c",
+    "target_digest": "3a29b649adf7e67e200a5468eecfb003ef2d114697cded1b0463935026851aab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lubomíra Dvořáková",
+      "Savinien Kreczman",
+      "Edita Pelantová"
+    ],
+    "locator": "§7, final bullet, p. 20, beginning “Let us fix k ∈ N”. The underlying word is defined in §1, equations (1.1) and (1.2), p. 2.",
+    "path": "README.md",
+    "prior_credit": "Shallit’s Theorem 43 gives eventual coverage for each colour at $k=3$. Dvořáková, Kreczman and Pelantová report experiments for the family in §7. At the cited fixed revision, TrureTuring proves that the length $|\\xi_k^{3k}(0)|$ is a common threshold for both colours for every $k\\ge 2$, with strictly positive summands.",
+    "revision": "fd29bc0d619449c751344218afa2b1e415a0277e",
+    "sha256": "2b8ff412eb139941017054061d8df7df72bbb73449f6b6788976d50e88f4270c"
+  },
+  "source_digest": "2b8ff412eb139941017054061d8df7df72bbb73449f6b6788976d50e88f4270c",
+  "sources": {
+    "README.md": {
+      "sha256": "2b8ff412eb139941017054061d8df7df72bbb73449f6b6788976d50e88f4270c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The tag is true exactly for primed letters. -/\nabbrev ThueMorseLikeCofinite.Letter (k : ℕ) := Fin k × Bool\n\n/-- The unprimed zero. -/\ndef ThueMorseLikeCofinite.seed {k : ℕ} (hk : 2 ≤ k) : ThueMorseLikeCofinite.Letter k :=\n  (⟨0, by omega⟩, false)\n\n/-- The image of one letter under equation (1.1). -/\ndef ThueMorseLikeCofinite.substitute {k : ℕ} (hk : 2 ≤ k)\n    (a : ThueMorseLikeCofinite.Letter k) : List (ThueMorseLikeCofinite.Letter k) :=\n  if a.1.val = 0 then [a, (⟨1, by omega⟩, a.2)]\n  else if h : a.1.val + 1 < k then [(⟨a.1.val + 1, h⟩, a.2)]\n  else [(⟨0, by omega⟩, !a.2)]\n\n/-- The binary projection in equation (1.2). -/\ndef ThueMorseLikeCofinite.projection {k : ℕ} (a : ThueMorseLikeCofinite.Letter k) : Bool :=\n  if a.1.val = 0 then a.2 else !a.2\n\n/-- Extend the substitution by concatenating the letter images. -/\ndef ThueMorseLikeCofinite.morphism {k : ℕ} (hk : 2 ≤ k)\n    (w : List (ThueMorseLikeCofinite.Letter k)) : List (ThueMorseLikeCofinite.Letter k) :=\n  w.flatMap (ThueMorseLikeCofinite.substitute hk)\n\n/-- The j-th iterate starting from a single letter. -/\ndef ThueMorseLikeCofinite.iterate {k : ℕ} (hk : 2 ≤ k) :\n    ℕ → ThueMorseLikeCofinite.Letter k → List (ThueMorseLikeCofinite.Letter k)\n  | 0, a => [a]\n  | j + 1, a => ThueMorseLikeCofinite.morphism hk (ThueMorseLikeCofinite.iterate hk j a)\n\n/-- Read index i of the fixed point from the i-th iterate of the unprimed zero.\nEach iterate has at least one more letter than the previous one. -/\ndef ThueMorseLikeCofinite.colourAt {k : ℕ} (hk : 2 ≤ k) (i : ℕ) : Option Bool :=\n  ((ThueMorseLikeCofinite.iterate hk i (ThueMorseLikeCofinite.seed hk))[i]?).map\n    ThueMorseLikeCofinite.projection\n\n/-- Both same-colour sumsets contain every natural number from a common threshold. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (hk : 2 ≤ k), ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ c : Bool,\n    ∃ a b : ℕ, a + b = n ∧\n      ThueMorseLikeCofinite.colourAt hk a = some c ∧\n      ThueMorseLikeCofinite.colourAt hk b = some c\n",
+    "state": "preparing",
+    "target_digest": "3a29b649adf7e67e200a5468eecfb003ef2d114697cded1b0463935026851aab"
+  },
+  "target_id": "proposition"
+}
