@@ -24,6 +24,30 @@
           "value": "本题考察 Allouche–Johnson 序列的和集覆盖性质，是否对每个延迟 $k\\ge 2$ 的两类位置都成立。"
         }
       },
+      "review": {
+        "boundary_cases": "At k=2 the interior successor range is empty and the seed and endpoint rules still apply. The tail includes n=N. At n=1 the only natural pairs are mixed-color. The target allows zero and repeated indices.",
+        "correspondence": {
+          "conclusion": "For every eligible delay there is a common cutoff such that for every n from that cutoff and each of the two colors there are natural summands with sum n and the prescribed color at both positions.",
+          "correspondence": "Fin k times Bool encodes the primed alphabet. Seed-prefix nesting and length at least i+1 identify colourAt at index i with the projected fixed point. A shared cutoff is equivalent to both complements being finite by taking the maximum of the two individual cutoffs.",
+          "definitions": "Equations (1.1) and (1.2) give the letter images and binary projection. The Lean word is their iteration from the unprimed zero and takes the projected zero-based letter at the requested position.",
+          "hypotheses": "The natural delay obeys 2 ≤ k. Indices and summands start at zero. Pair equality is allowed, and the cutoff is chosen after the delay and before the color.",
+          "reviewer": "site-review-SgjSTuYiMKXA_3ZSV4wk1RdAUpfYPoAUpSiumNZAs0I",
+          "scope": "The finite-complement proposition formalizes the archive wording based on §7. Shallit’s delay-three result is a special case. The conjectures on factor complexity and critical exponents have independent statements and are resolved in the same paper.",
+          "source_statement": "The final bullet of arXiv:2506.04407v1, §7, p. 20, supplies the two position-class questions. The TrureTuring archive supplies the eventual quantifier used by the frozen README, whose scope note records the obstruction at one."
+        },
+        "dependencies": "The frozen Target uses Mathlib and its own word constructions. Its proposition depends on no imported solution. The proof candidate separately cites TrureTuring at the recorded full revision.",
+        "domains": "The delay, cutoff, sum and both positions are natural numbers. The letters have a value in Fin k and a priming tag. The colors range over the two inhabitants of Bool.",
+        "evidence": {
+          "audit_sha256": "9daa484df5804c65aff0ee0cd737b7d2a8cdf426f2105dc7ab6eea101a32b3fd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "16cb3c73dafc82ce351e766c856b0e557053e987e248d7449eb3499be5d20cf0"
+        },
+        "nonvacuity": "The alphabet and lookup exist for every permitted delay. Each iterate adds at least one letter to the seed prefix and defines the required index. The natural tail is infinite and requires both Boolean colors at each n.",
+        "preparer": "site-publication-fd29bc0d619449c751344218afa2b1e415a0277e",
+        "reviewer": "site-review-SgjSTuYiMKXA_3ZSV4wk1RdAUpfYPoAUpSiumNZAs0I",
+        "source_sha256": "2b8ff412eb139941017054061d8df7df72bbb73449f6b6788976d50e88f4270c",
+        "target_digest": "3a29b649adf7e67e200a5468eecfb003ef2d114697cded1b0463935026851aab"
+      },
       "source": {
         "authors": [
           "Lubomíra Dvořáková",
@@ -36,7 +60,7 @@
         "revision": "fd29bc0d619449c751344218afa2b1e415a0277e",
         "sha256": "2b8ff412eb139941017054061d8df7df72bbb73449f6b6788976d50e88f4270c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a29b649adf7e67e200a5468eecfb003ef2d114697cded1b0463935026851aab"
     }
   }
